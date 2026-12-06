@@ -238,12 +238,30 @@
       color: var(--muted);
     }
 
+    /* Footer */
     footer {
       background: var(--navy);
       color: #e2e8f0;
       text-align: center;
-      font-size: 12px;
-      padding: 16px 14px;
+      padding: 20px 16px 24px;
+    }
+    .footer-disclaimer {
+      max-width: 480px;
+      margin: 0 auto 16px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .footer-btns {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .footer-btns .btn {
+      padding: 11px 22px;
+      font-size: 14px;
+      border-radius: 10px;
     }
   </style>
 </head>
@@ -527,7 +545,13 @@
   </main>
 
   <footer>
-    Personal advisor profile of A. Vinod Kumar (Tata AIA Life Insurance Advisor — Visakhapatnam, Vizianagaram & Rajahmundry), not an official insurer website. Insurance is the subject matter of solicitation.
+    <p class="footer-disclaimer">
+      Personal advisor profile of A. Vinod Kumar (Tata AIA Life Insurance Advisor — Visakhapatnam, Vizianagaram &amp; Rajahmundry), not an official insurer website. Insurance benefits and eligibility are subject to policy terms and conditions. Please review official product documents before purchasing.
+    </p>
+    <div class="footer-btns">
+      <a class="btn btn-green" href="https://wa.me/919182256734?text=Hello%20Vinod%20Kumar%2C%20I%20would%20like%20to%20know%20more%20about%20Tata%20AIA%20Life%20Insurance%20plans." target="_blank">WhatsApp</a>
+      <a class="btn btn-red" href="#" data-en="Back to top" data-te="పైకి వెళ్ళండి">Back to top</a>
+    </div>
   </footer>
 
   <script>
