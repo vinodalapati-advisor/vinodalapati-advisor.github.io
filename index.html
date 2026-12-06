@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A. Vinod Kumar | Tata AIA Life Insurance Advisor</title>
+  <style>
+    :root {
+      --navy: #0a3161;
+      --navy-dark: #072347;
+      --red: #c8102e;
+      --green: #167c3b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); line-height: 1.5; }
+    .top-bar { height: 5px; background: var(--red); }
+
+    /* Hero Section */
+    .hero {
+      background: var(--navy);
+      color: #fff;
+      padding: 18px 16px 34px;
+      text-align: center;
+    }
+    .header-row {
+      max-width: 520px;
+      margin: 0 auto 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-title {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      text-align: left;
+    }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      border: none;
+      padding: 7px 14px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .lang-btn.active { background: var(--red); color: #fff; }
+    .lang-btn.inactive { background: #fff; color: var(--navy); }
+
+    /* Nav Pills */
+    .nav-pills {
+      max-width: 520px;
+      margin: 0 auto 22px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+    }
+    .nav-pills a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 13px;
+      border: 1px solid rgba(255,255,255,0.35);
+      border-radius: 9px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* Avatar */
+    .avatar-wrap {
+      width: 124px;
+      height: 124px;
+      margin: 0 auto 14px;
+      border-radius: 50%;
+      border: 4px solid var(--red);
+      background: #fff;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.25);
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 36px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero h1 { font-size: 25px; font-weight: 800; letter-spacing: 0.5px; margin-bottom: 4px; }
+    .hero .role { font-size: 15px; font-weight: 600; color: #e2e8f0; margin-bottom: 4px; }
+    .hero .loc { font-size: 13px; color: #cbd5e1; margin-bottom: 10px; }
+    .hero .tagline { font-size: 14px; color: #f8fafc; margin-bottom: 20px; }
+
+    .cta-row { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 22px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      color: #fff;
+    }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-navy { background: var(--navy); width: 100%; margin-top: 8px; }
+    .btn-full { width: 100%; }
+
+    /* Container & Cards */
+    .container { max-width: 520px; margin: 0 auto; padding: 18px 14px 36px; }
+    .card {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 20px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(15,23,42,0.06);
+    }
+    .section-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--navy);
+      border-left: 4px solid var(--red);
+      padding-left: 10px;
+      margin-bottom: 14px;
+    }
+    .plain-heading {
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--navy);
+      margin: 8px 0 14px;
+    }
+
+    /* Services Grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .service-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 16px 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05);
+    }
+    .service-icon { color: var(--red); font-size: 20px; font-weight: 800; margin-bottom: 8px; }
+    .service-card h3 { font-size: 15px; font-weight: 800; color: var(--navy); margin-bottom: 6px; }
+    .service-card p { font-size: 13px; color: var(--muted); }
+
+    /* Forms & Calculators */
+    .field { margin-bottom: 13px; }
+    .field label { display: block; font-size: 13px; font-weight: 700; color: var(--navy); margin-bottom: 5px; }
+    .field input, .field select {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 15px;
+      color: var(--text);
+      background: #fff;
+    }
+    .check-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      color: var(--navy);
+      margin: 12px 0 14px;
+    }
+    .check-row input { margin-top: 3px; }
+    .note { font-size: 12px; color: var(--muted); margin-top: 10px; line-height: 1.45; }
+    .result-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--navy);
+      font-weight: 700;
+      font-size: 15px;
+      display: none;
+    }
+
+    /* Connect & Social */
+    .center-box { text-align: center; }
+    .phone-display { font-size: 19px; font-weight: 800; color: var(--navy); margin: 10px 0 14px; }
+    .stack-btns { display: flex; flex-direction: column; gap: 10px; max-width: 260px; margin: 0 auto; }
+    .btn-insta { background: #a21c5b; }
+    .btn-fb { background: #185abc; }
+    .btn-share { background: #0b5394; }
+
+    /* QR */
+    .qr-img {
+      width: 175px;
+      height: 175px;
+      margin: 8px auto 10px;
+      display: block;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px;
+      background: #fff;
+    }
+
+    /* FAQ */
+    details {
+      border-bottom: 1px solid #e2e8f0;
+      padding: 12px 0;
+    }
+    details:last-child { border-bottom: none; }
+    summary {
+      font-weight: 700;
+      color: var(--navy);
+      cursor: pointer;
+      font-size: 15px;
+    }
+    details p {
+      margin-top: 8px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #e2e8f0;
+      text-align: center;
+      font-size: 12px;
+      padding: 16px 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar"></div>
+
+  <header class="hero">
+    <div class="header-row">
+      <div class="brand-title">TATA AIA LIFE INSURANCE</div>
+      <div class="lang-switch">
+        <button id="btn-en" class="lang-btn active" onclick="setLang('en')">English</button>
+        <button id="btn-te" class="lang-btn inactive" onclick="setLang('te')">తెలుగు</button>
+      </div>
+    </div>
+
+    <nav class="nav-pills">
+      <a href="#about" data-en="About" data-te="నా గురించి">About</a>
+      <a href="#services" data-en="Services" data-te="సేవలు">Services</a>
+      <a href="#calculators" data-en="Calculators" data-te="క్యాలిక్యులేటర్లు">Calculators</a>
+      <a href="#consultation" data-en="Consultation" data-te="సంప్రదించండి">Consultation</a>
+      <a href="#visiting-card" data-en="Visiting card" data-te="విజిటింగ్ కార్డ్">Visiting card</a>
+    </nav>
+
+    <div class="avatar-wrap">
+      <img src="profile.jpg" alt="A. Vinod Kumar" onerror="this.style.display='none'; document.getElementById('avatar-fb').style.display='flex';" />
+      <div id="avatar-fb" class="avatar-fallback" style="display:none;">AV</div>
+    </div>
+
+    <h1>A. VINOD KUMAR</h1>
+    <div class="role" data-en="Tata AIA Life Insurance Advisor" data-te="టాటా AIA లైఫ్ ఇన్సూరెన్స్ అడ్వైజర్">Tata AIA Life Insurance Advisor</div>
+    <div class="loc" data-en="📍 Visakhapatnam, Vizianagaram & Rajahmundry" data-te="📍 విశాఖపట్నం, విజయనగరం & రాజమండ్రి">📍 Visakhapatnam, Vizianagaram & Rajahmundry</div>
+    <div class="tagline" data-en="Protect your family. Plan your future." data-te="మీ కుటుంబానికి రక్షణ. మీ భవిష్యత్తుకు భరోసా.">Protect your family. Plan your future.</div>
+
+    <div class="cta-row">
+      <a class="btn btn-green" href="https://wa.me/919182256734?text=Hello%20Vinod%20Kumar%2C%20I%20would%20like%20to%20know%20more%20about%20Tata%20AIA%20Life%20Insurance%20plans." target="_blank" data-en="WhatsApp me" data-te="వాట్సాప్ చేయండి">WhatsApp me</a>
+      <a class="btn btn-red" href="tel:+919182256734" data-en="Call now" data-te="కాల్ చేయండి">Call now</a>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- About -->
+    <section id="about" class="card">
+      <h2 class="section-title" data-en="About me" data-te="నా గురించి">About me</h2>
+      <p data-en="I am A. Vinod Kumar, a licensed Tata AIA Life Insurance Advisor serving families across Visakhapatnam, Vizianagaram, and Rajahmundry. I help individuals and families understand life insurance options clearly and choose plans suited to their financial goals."
+         data-te="నేను A. వినోద్ కుమార్, విశాఖపట్నం, విజయనగరం మరియు రాజమండ్రి ప్రాంతాల్లో సేవలందిస్తున్న లైసెన్స్ పొందిన టాటా AIA లైఫ్ ఇన్సూరెన్స్ అడ్వైజర్‌ని. మీ కుటుంబ ఆర్థిక లక్ష్యాలకు తగిన సరైన బీమా ప్లాన్‌లను ఎంచుకోవడంలో నేను సహాయం చేస్తాను.">
+        I am A. Vinod Kumar, a licensed Tata AIA Life Insurance Advisor serving families across Visakhapatnam, Vizianagaram, and Rajahmundry. I help individuals and families understand life insurance options clearly and choose plans suited to their financial goals.
+      </p>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <h2 class="plain-heading" data-en="How I can help" data-te="నేను అందించే సేవలు">How I can help</h2>
+      <div class="grid-2">
+        <div class="service-card">
+          <div class="service-icon">◇</div>
+          <h3 data-en="Term Insurance" data-te="టర్మ్ ఇన్సూరెన్స్">Term Insurance</h3>
+          <p data-en="Financial protection for your family" data-te="మీ కుటుంబానికి ఆర్థిక రక్షణ">Financial protection for your family</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">₹</div>
+          <h3 data-en="Savings Plans" data-te="సేవింగ్స్ ప్లాన్స్">Savings Plans</h3>
+          <p data-en="Plan for long-term goals" data-te="దీర్ఘకాలిక లక్ష్యాల కోసం పొదుపు">Plan for long-term goals</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">☆</div>
+          <h3 data-en="Child Future Plans" data-te="పిల్లల భవిష్యత్ ప్లాన్స్">Child Future Plans</h3>
+          <p data-en="Prepare for education needs" data-te="పిల్లల ఉన్నత చదువుల కోసం">Prepare for education needs</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon">☀</div>
+          <h3 data-en="Retirement Plans" data-te="రిటైర్మెంట్ ప్లాన్స్">Retirement Plans</h3>
+          <p data-en="Plan for life after work" data-te="పదవీ విరమణ తర్వాత ఆర్థిక భద్రత">Plan for life after work</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Consultation Form -->
+    <section id="consultation" class="card">
+      <h2 class="section-title" data-en="Request a consultation" data-te="ఉచిత సలహా కోసం">Request a consultation</h2>
+      <div class="field">
+        <label data-en="Your name" data-te="మీ పేరు">Your name</label>
+        <input type="text" id="c-name" placeholder="Enter your name" />
+      </div>
+      <div class="field">
+        <label data-en="Interested in" data-te="మీకు ఆసక్తి ఉన్న ప్లాన్">Interested in</label>
+        <select id="c-plan">
+          <option value="Term Insurance">Term Insurance</option>
+          <option value="Savings Plans">Savings Plans</option>
+          <option value="Child Future Plans">Child Future Plans</option>
+          <option value="Retirement Plans">Retirement Plans</option>
+        </select>
+      </div>
+      <div class="field">
+        <label data-en="Preferred appointment date (optional)" data-te="సంప్రదించవలసిన తేదీ (ఐచ్ఛికం)">Preferred appointment date (optional)</label>
+        <input type="date" id="c-date" />
+      </div>
+      <div class="field">
+        <label data-en="Preferred time (optional)" data-te="సమయం (ఐచ్ఛికం)">Preferred time (optional)</label>
+        <select id="c-time">
+          <option value="">Select time slot</option>
+          <option value="Morning (9 AM - 12 PM)">Morning (9 AM - 12 PM)</option>
+          <option value="Afternoon (12 PM - 4 PM)">Afternoon (12 PM - 4 PM)</option>
+          <option value="Evening (4 PM - 8 PM)">Evening (4 PM - 8 PM)</option>
+        </select>
+      </div>
+      <label class="check-row">
+        <input type="checkbox" id="c-agree" checked />
+        <span data-en="I agree to share these details with the advisor through WhatsApp." data-te="ఈ వివరాలను వాట్సాప్ ద్వారా అడ్వైజర్‌తో పంచుకోవడానికి అంగీకరిస్తున్నాను.">I agree to share these details with the advisor through WhatsApp.</span>
+      </label>
+      <button class="btn btn-green btn-full" onclick="sendConsultation()" data-en="Continue to WhatsApp" data-te="వాట్సాప్‌లో పంపండి">Continue to WhatsApp</button>
+      <p class="note" data-en="No details are stored by this website. Review and send your message in WhatsApp." data-te="ఈ వెబ్‌సైట్‌లో మీ వివరాలు సేవ్ చేయబడవు. నేరుగా వాట్సాప్‌లో మెసేజ్ పంపవచ్చు.">No details are stored by this website. Review and send your message in WhatsApp.</p>
+    </section>
+
+    <!-- Connect -->
+    <section class="card center-box">
+      <h2 class="section-title" style="text-align:left;" data-en="Connect with me" data-te="నన్ను సంప్రదించండి">Connect with me</h2>
+      <div class="phone-display">+91 9182256734</div>
+      <div class="cta-row">
+        <a class="btn btn-green" href="https://wa.me/919182256734" target="_blank">WhatsApp</a>
+        <a class="btn btn-red" href="tel:+919182256734" data-en="Call now" data-te="కాల్ చేయండి">Call now</a>
+      </div>
+    </section>
+
+    <!-- Social Media -->
+    <section class="card center-box">
+      <h2 class="section-title" style="text-align:left;" data-en="Follow me on social media" data-te="సోషల్ మీడియాలో ఫాలో అవ్వండి">Follow me on social media</h2>
+      <div class="stack-btns">
+        <a class="btn btn-insta" href="https://www.instagram.com/avs_rockzzz/" target="_blank">Follow on Instagram</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/" target="_blank">Visit Facebook profile</a>
+      </div>
+    </section>
+
+    <!-- Digital Visiting Card -->
+    <section id="visiting-card" class="card center-box">
+      <h2 class="section-title" style="text-align:left;" data-en="Digital visiting card" data-te="డిజిటల్ విజిటింగ్ కార్డ్">Digital visiting card</h2>
+      <img class="qr-img" src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&data=https://vinodalapati-advisor.github.io/" alt="QR Code" />
+      <p class="note" style="margin-bottom:14px;" data-en="Scan to open my website" data-te="నా వెబ్‌సైట్ ఓపెన్ చేయడానికి స్కాన్ చేయండి">Scan to open my website</p>
+      <div class="stack-btns">
+        <button class="btn btn-share" onclick="shareSite()" data-en="Share website" data-te="వెబ్‌సైట్ షేర్ చేయండి">Share website</button>
+        <a class="btn btn-navy" href="https://www.facebook.com/sharer/sharer.php?u=https://vinodalapati-advisor.github.io/" target="_blank">Facebook Share</a>
+        <button class="btn btn-share" onclick="copyLink()" data-en="Instagram • Copy link" data-te="లింక్ కాపీ చేయండి">Instagram • Copy link</button>
+      </div>
+      <p class="note">Paste the copied link into your Instagram bio or message.</p>
+    </section>
+
+    <!-- Calculators -->
+    <div id="calculators">
+      <!-- 1. Coverage Estimator -->
+      <section class="card">
+        <h2 class="section-title" data-en="Life insurance coverage estimator" data-te="లైఫ్ ఇన్సూరెన్స్ కవరేజ్ అంచనా">Life insurance coverage estimator</h2>
+        <div class="field">
+          <label>Monthly family expenses (₹)</label>
+          <input type="number" id="cov-exp" value="30000" />
+        </div>
+        <div class="field">
+          <label>Years of support</label>
+          <input type="number" id="cov-yrs" value="20" />
+        </div>
+        <div class="field">
+          <label>Outstanding loans (₹)</label>
+          <input type="number" id="cov-loan" value="0" />
+        </div>
+        <div class="field">
+          <label>Future goals (₹)</label>
+          <input type="number" id="cov-goal" value="0" />
+        </div>
+        <div class="field">
+          <label>Available savings and existing cover (₹)</label>
+          <input type="number" id="cov-sav" value="0" />
+        </div>
+        <button class="btn btn-navy" onclick="calcCoverage()">Calculate</button>
+        <div id="cov-res" class="result-box"></div>
+        <p class="note">Estimate = annual expenses × years + loans + goals − savings and existing cover. Not a premium quote.</p>
+      </section>
+
+      <!-- 2. HLV -->
+      <section class="card">
+        <h2 class="section-title">Human Life Value (HLV)</h2>
+        <div class="field">
+          <label>Annual income (₹)</label>
+          <input type="number" id="hlv-inc" value="600000" />
+        </div>
+        <div class="field">
+          <label>Annual personal expenses and taxes (₹)</label>
+          <input type="number" id="hlv-exp" value="200000" />
+        </div>
+        <div class="field">
+          <label>Remaining working years</label>
+          <input type="number" id="hlv-yrs" value="20" />
+        </div>
+        <div class="field">
+          <label>Discount rate (%)</label>
+          <input type="number" id="hlv-rate" value="5" />
+        </div>
+        <button class="btn btn-navy" onclick="calcHLV()">Calculate</button>
+        <div id="hlv-res" class="result-box"></div>
+        <p class="note">Present value of annual net family contribution. Illustrative only; not a recommended policy amount.</p>
+      </section>
+
+      <!-- 3. Retirement -->
+      <section class="card">
+        <h2 class="section-title">Retirement planning calculator</h2>
+        <div class="field">
+          <label>Monthly expenses today (₹)</label>
+          <input type="number" id="ret-exp" value="30000" />
+        </div>
+        <div class="field">
+          <label>Years until retirement</label>
+          <input type="number" id="ret-yrs" value="20" />
+        </div>
+        <div class="field">
+          <label>Years in retirement</label>
+          <input type="number" id="ret-dur" value="25" />
+        </div>
+        <div class="field">
+          <label>Annual inflation (%)</label>
+          <input type="number" id="ret-inf" value="6" />
+        </div>
+        <div class="field">
+          <label>Annual return during retirement (%)</label>
+          <input type="number" id="ret-ret" value="6" />
+        </div>
+        <button class="btn btn-navy" onclick="calcRetire()">Calculate</button>
+        <div id="ret-res" class="result-box"></div>
+        <p class="note">Estimated corpus at retirement assuming constant inflation and returns. Returns are not guaranteed.</p>
+      </section>
+
+      <!-- 4. Inflation -->
+      <section class="card">
+        <h2 class="section-title">Inflation calculator</h2>
+        <div class="field">
+          <label>Cost today (₹)</label>
+          <input type="number" id="inf-cost" value="100000" />
+        </div>
+        <div class="field">
+          <label>Years</label>
+          <input type="number" id="inf-yrs" value="10" />
+        </div>
+        <div class="field">
+          <label>Annual inflation (%)</label>
+          <input type="number" id="inf-rate" value="6" />
+        </div>
+        <button class="btn btn-navy" onclick="calcInflation()">Calculate</button>
+        <div id="inf-res" class="result-box"></div>
+        <p class="note">Illustrative future cost at the entered inflation rate.</p>
+      </section>
+    </div>
+
+    <!-- Awareness Videos -->
+    <section class="card">
+      <h2 class="section-title" data-en="Insurance awareness videos" data-te="బీమా అవగాహన వీడియోలు">Insurance awareness videos</h2>
+      <p style="font-size:14px; color:var(--muted); margin-bottom:14px;">Explore insurance awareness content on my social profiles.</p>
+      <div class="cta-row">
+        <a class="btn btn-insta" href="https://www.instagram.com/avs_rockzzz/" target="_blank">Instagram</a>
+        <a class="btn btn-fb" href="https://www.facebook.com/" target="_blank">Facebook</a>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="card">
+      <h2 class="section-title" data-en="Frequently asked questions" data-te="తరచుగా అడిగే ప్రశ్నలు">Frequently asked questions</h2>
+      <details>
+        <summary>What is term insurance?</summary>
+        <p>Term insurance provides pure life cover for a fixed period at an affordable premium, ensuring financial security for your family in your absence.</p>
+      </details>
+      <details>
+        <summary>How much cover do I need?</summary>
+        <p>A common guideline is 10 to 15 times your annual income plus outstanding loans and major family goals, minus existing savings.</p>
+      </details>
+      <details>
+        <summary>Is the calculator a premium quote?</summary>
+        <p>No, the calculators provide educational estimates only. Contact me on WhatsApp or call for an exact personalized Tata AIA illustration.</p>
+      </details>
+    </section>
+
+    <!-- Save Contact -->
+    <section class="card">
+      <h2 class="section-title" data-en="Save my contact" data-te="నా నంబర్ సేవ్ చేసుకోండి">Save my contact</h2>
+      <button class="btn btn-red" onclick="downloadVCard()" data-en="Save contact" data-te="కాంటాక్ట్ సేవ్ చేయండి">Save contact</button>
+    </section>
+  </main>
+
+  <footer>
+    Personal advisor profile of A. Vinod Kumar (Tata AIA Life Insurance Advisor — Visakhapatnam, Vizianagaram & Rajahmundry), not an official insurer website. Insurance is the subject matter of solicitation.
+  </footer>
+
+  <script>
+    function setLang(lang) {
+      document.getElementById('btn-en').className = 'lang-btn ' + (lang === 'en' ? 'active' : 'inactive');
+      document.getElementById('btn-te').className = 'lang-btn ' + (lang === 'te' ? 'active' : 'inactive');
+      document.querySelectorAll('[data-' + lang + ']').forEach(el => {
+        el.textContent = el.getAttribute('data-' + lang);
+      });
+    }
+
+    function fmtINR(num) {
+      return '₹ ' + Math.max(0, Math.round(num)).toLocaleString('en-IN');
+    }
+
+    function sendConsultation() {
+      const name = document.getElementById('c-name').value.trim();
+      const plan = document.getElementById('c-plan').value;
+      const date = document.getElementById('c-date').value;
+      const time = document.getElementById('c-time').value;
+      if (!document.getElementById('c-agree').checked) {
+        alert('Please tick the checkbox to continue to WhatsApp.');
+        return;
+      }
+      let msg = `Hello A. Vinod Kumar,\nName: ${name || 'Interested Client'}\nInterested in: ${plan}`;
+      if (date) msg += `\nPreferred Date: ${date}`;
+      if (time) msg += `\nPreferred Time: ${time}`;
+      window.open('https://wa.me/919182256734?text=' + encodeURIComponent(msg), '_blank');
+    }
+
+    function calcCoverage() {
+      const exp = +document.getElementById('cov-exp').value || 0;
+      const yrs = +document.getElementById('cov-yrs').value || 0;
+      const loan = +document.getElementById('cov-loan').value || 0;
+      const goal = +document.getElementById('cov-goal').value || 0;
+      const sav = +document.getElementById('cov-sav').value || 0;
+      const total = (exp * 12 * yrs) + loan + goal - sav;
+      const box = document.getElementById('cov-res');
+      box.style.display = 'block';
+      box.textContent = 'Estimated Life Cover Needed: ' + fmtINR(total);
+    }
+
+    function calcHLV() {
+      const inc = +document.getElementById('hlv-inc').value || 0;
+      const exp = +document.getElementById('hlv-exp').value || 0;
+      const yrs = +document.getElementById('hlv-yrs').value || 0;
+      const r = (+document.getElementById('hlv-rate').value || 0) / 100;
+      const net = Math.max(0, inc - exp);
+      const pv = r === 0 ? net * yrs : net * ((1 - Math.pow(1 + r, -yrs)) / r);
+      const box = document.getElementById('hlv-res');
+      box.style.display = 'block';
+      box.textContent = 'Estimated Human Life Value: ' + fmtINR(pv);
+    }
+
+    function calcRetire() {
+      const exp = +document.getElementById('ret-exp').value || 0;
+      const yrs = +document.getElementById('ret-yrs').value || 0;
+      const dur = +document.getElementById('ret-dur').value || 0;
+      const inf = (+document.getElementById('ret-inf').value || 0) / 100;
+      const ret = (+document.getElementById('ret-ret').value || 0) / 100;
+      const annualAtRet = (exp * 12) * Math.pow(1 + inf, yrs);
+      const realRate = ((1 + ret) / (1 + inf)) - 1;
+      const corpus = Math.abs(realRate) < 1e-6
+        ? annualAtRet * dur
+        : annualAtRet * ((1 - Math.pow(1 + realRate, -dur)) / realRate) * (1 + realRate);
+      const box = document.getElementById('ret-res');
+      box.style.display = 'block';
+      box.textContent = 'Estimated Retirement Corpus: ' + fmtINR(corpus);
+    }
+
+    function calcInflation() {
+      const cost = +document.getElementById('inf-cost').value || 0;
+      const yrs = +document.getElementById('inf-yrs').value || 0;
+      const rate = (+document.getElementById('inf-rate').value || 0) / 100;
+      const future = cost * Math.pow(1 + rate, yrs);
+      const box = document.getElementById('inf-res');
+      box.style.display = 'block';
+      box.textContent = 'Estimated Future Cost: ' + fmtINR(future);
+    }
+
+    function copyLink() {
+      navigator.clipboard.writeText('https://vinodalapati-advisor.github.io/');
+      alert('Website link copied!');
+    }
+
+    function shareSite() {
+      if (navigator.share) {
+        navigator.share({
+          title: 'A. Vinod Kumar - Tata AIA Life Insurance Advisor',
+          url: 'https://vinodalapati-advisor.github.io/'
+        });
+      } else {
+        copyLink();
+      }
+    }
+
+    function downloadVCard() {
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        'N:Alapati;Vinod Kumar;;;',
+        'FN:A. Vinod Kumar - Tata AIA Advisor',
+        'ORG:Tata AIA Life Insurance',
+        'TITLE:Life Insurance Advisor',
+        'TEL;TYPE=CELL:+919182256734',
+        'ADR;TYPE=WORK:;;Visakhapatnam, Vizianagaram & Rajahmundry;Andhra Pradesh;;India',
+        'URL:https://vinodalapati-advisor.github.io/',
+        'END:VCARD'
+      ].join('\n');
+      const blob = new Blob([vcard], { type: 'text/vcard' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'A_Vinod_Kumar_Tata_AIA.vcf';
+      a.click();
+    }
+  </script>
+</body>
+</html>
